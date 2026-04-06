@@ -5,6 +5,7 @@ import Footer from "./components/Footer";
 import HeroSection from "./components/HeroSection";
 import Navbar from "./components/Navbar";
 import PricingSection from "./components/PricingSection";
+import ToolsSection from "./components/ToolsSection";
 import WorkSection from "./components/WorkSection";
 
 export default function App() {
@@ -15,6 +16,7 @@ export default function App() {
       <main>
         <HeroSection />
         <AboutSection />
+        <ToolsSection />
         <WorkSection />
         <PricingSection />
         <ContactSection />
