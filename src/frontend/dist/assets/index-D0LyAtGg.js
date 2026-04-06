@@ -15237,8 +15237,93 @@ const traits = [
     desc: "Unique storytelling through motion"
   }
 ];
+const skills = [
+  { name: "CapCut Editing", level: 90, color: "#22d3ee" },
+  { name: "Alight Motion", level: 85, color: "#a855f7" },
+  { name: "Color Grading", level: 80, color: "#22d3ee" },
+  { name: "Transitions & Effects", level: 92, color: "#a855f7" },
+  { name: "AMV Sync / Beat Matching", level: 88, color: "#22d3ee" },
+  { name: "Visual Storytelling", level: 85, color: "#a855f7" },
+  { name: "Typography & Text Animation", level: 78, color: "#22d3ee" },
+  { name: "Motion Graphics", level: 75, color: "#a855f7" }
+];
+function SkillBar({
+  name,
+  level,
+  color,
+  animate,
+  delay
+}) {
+  const [width, setWidth] = reactExports.useState(0);
+  reactExports.useEffect(() => {
+    if (animate) {
+      const timer = setTimeout(() => {
+        setWidth(level);
+      }, delay);
+      return () => clearTimeout(timer);
+    }
+  }, [animate, level, delay]);
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "group", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between items-center mb-2", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-orbitron text-xs font-semibold tracking-wider text-foreground uppercase", children: name }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        "span",
+        {
+          className: "font-orbitron text-xs font-black tabular-nums",
+          style: { color },
+          children: [
+            level,
+            "%"
+          ]
+        }
+      )
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      "div",
+      {
+        className: "relative h-2 rounded-full overflow-hidden",
+        style: { background: "oklch(0.2 0.03 270)" },
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "div",
+            {
+              className: "absolute inset-0 rounded-full opacity-20",
+              style: { background: color }
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "div",
+            {
+              className: "relative h-full rounded-full",
+              style: {
+                width: `${width}%`,
+                background: `linear-gradient(90deg, ${color}99, ${color})`,
+                boxShadow: `0 0 8px ${color}99, 0 0 16px ${color}55`,
+                transition: "width 1.2s cubic-bezier(0.4, 0, 0.2, 1)"
+              },
+              children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+                "span",
+                {
+                  className: "absolute inset-0 rounded-full",
+                  style: {
+                    background: "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%)",
+                    backgroundSize: "200% 100%",
+                    animation: animate ? "shine 2s ease-in-out infinite" : "none",
+                    animationDelay: `${delay}ms`
+                  }
+                }
+              )
+            }
+          )
+        ]
+      }
+    )
+  ] });
+}
 function AboutSection() {
   const ref = reactExports.useRef(null);
+  const skillsRef = reactExports.useRef(null);
+  const [skillsVisible, setSkillsVisible] = reactExports.useState(false);
   reactExports.useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -15258,6 +15343,21 @@ function AboutSection() {
     );
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
+  }, []);
+  reactExports.useEffect(() => {
+    const skillsObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setSkillsVisible(true);
+            skillsObserver.disconnect();
+          }
+        }
+      },
+      { threshold: 0.15 }
+    );
+    if (skillsRef.current) skillsObserver.observe(skillsRef.current);
+    return () => skillsObserver.disconnect();
   }, []);
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { id: "about", ref, className: "py-24 relative overflow-hidden", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -15305,7 +15405,19 @@ function AboutSection() {
             /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-neon-cyan font-medium", children: "character spotlights" }),
             ". My edits are crafted with cinematic precision — every cut, every transition, every beat drop is intentional."
           ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "reveal opacity-0 text-muted-foreground text-base leading-relaxed", children: "I believe age is just a number. The quality of my edits speaks louder than words. Whether you need something simple or a full cinematic production — I've got you." }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "reveal opacity-0 text-muted-foreground text-base leading-relaxed", children: [
+            "My biggest inspirations come from the titans of anime —",
+            " ",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-foreground font-medium", children: "Naruto" }),
+            ",",
+            " ",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-foreground font-medium", children: "Dragon Ball" }),
+            ", and",
+            " ",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-foreground font-medium", children: "Attack on Titan" }),
+            ". These series shaped how I see storytelling, pacing, and raw emotional impact — and I bring that same energy into every project I take on."
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "reveal opacity-0 text-muted-foreground text-base leading-relaxed", children: "I approach every edit with dedication — studying the music, feeling the scene, and placing each frame where it belongs. I don't just cut videos. I craft experiences. Whether you need something simple or a full cinematic production, I pour my heart into every single frame." }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "reveal opacity-0 flex flex-col sm:flex-row gap-3 pt-2", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsxs(
               "a",
@@ -15346,8 +15458,80 @@ function AboutSection() {
           },
           label
         )) })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { ref: skillsRef, className: "mt-20", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "text-center mb-12", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold tracking-[0.3em] uppercase text-neon-cyan mb-3", children: "Expertise" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "font-orbitron font-black text-2xl sm:text-3xl uppercase gradient-text mb-4", children: "Skill Levels" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "div",
+            {
+              className: "w-16 h-0.5 mx-auto",
+              style: {
+                background: "linear-gradient(90deg, #a855f7, #22d3ee)"
+              }
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-4 text-sm text-muted-foreground max-w-lg mx-auto", children: "Years of daily practice across mobile and desktop editing tools, refined through hundreds of anime projects." })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          "div",
+          {
+            className: "glass-card rounded-2xl p-8 neon-border",
+            style: {
+              background: "linear-gradient(135deg, oklch(0.14 0.04 270 / 0.8), oklch(0.12 0.06 295 / 0.6))"
+            },
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid md:grid-cols-2 gap-x-12 gap-y-6", children: skills.map(({ name, level, color }, i2) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+                SkillBar,
+                {
+                  name,
+                  level,
+                  color,
+                  animate: skillsVisible,
+                  delay: i2 * 120
+                },
+                name
+              )) }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-8 pt-6 border-t border-white/10 flex flex-wrap gap-6 justify-center", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(
+                    "div",
+                    {
+                      className: "w-3 h-3 rounded-full",
+                      style: {
+                        background: "#22d3ee",
+                        boxShadow: "0 0 6px #22d3ee"
+                      }
+                    }
+                  ),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs text-muted-foreground font-orbitron tracking-widest uppercase", children: "CapCut / Color / Sync / Typography" })
+                ] }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(
+                    "div",
+                    {
+                      className: "w-3 h-3 rounded-full",
+                      style: {
+                        background: "#a855f7",
+                        boxShadow: "0 0 6px #a855f7"
+                      }
+                    }
+                  ),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs text-muted-foreground font-orbitron tracking-widest uppercase", children: "Alight Motion / Effects / Story / Motion" })
+                ] })
+              ] })
+            ]
+          }
+        )
       ] })
-    ] })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("style", { children: `
+        @keyframes shine {
+          0% { background-position: -200% center; }
+          100% { background-position: 200% center; }
+        }
+      ` })
   ] });
 }
 function setRef(ref, value) {

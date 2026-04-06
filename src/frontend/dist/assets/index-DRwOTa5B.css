@@ -901,6 +901,10 @@ body{
   margin-bottom: 2.5rem;
 }
 
+.mb-12{
+  margin-bottom: 3rem;
+}
+
 .mb-14{
   margin-bottom: 3.5rem;
 }
@@ -967,6 +971,10 @@ body{
 
 .mt-2{
   margin-top: 0.5rem;
+}
+
+.mt-20{
+  margin-top: 5rem;
 }
 
 .mt-3{
@@ -1368,6 +1376,10 @@ body{
   max-width: calc(100% - 2rem);
 }
 
+.max-w-lg{
+  max-width: 32rem;
+}
+
 .max-w-max{
   max-width: -moz-max-content;
   max-width: max-content;
@@ -1650,8 +1662,17 @@ body{
   gap: 2rem;
 }
 
+.gap-x-12{
+  -moz-column-gap: 3rem;
+       column-gap: 3rem;
+}
+
 .gap-y-0\.5{
   row-gap: 0.125rem;
+}
+
+.gap-y-6{
+  row-gap: 1.5rem;
 }
 
 .space-y-2 > :not([hidden]) ~ :not([hidden]){
@@ -1842,6 +1863,10 @@ body{
 
 .border-transparent{
   border-color: transparent;
+}
+
+.border-white\/10{
+  border-color: rgb(255 255 255 / 0.1);
 }
 
 .border-l-transparent{
@@ -2240,6 +2265,10 @@ body{
   padding-top: 1rem;
 }
 
+.pt-6{
+  padding-top: 1.5rem;
+}
+
 .text-left{
   text-align: left;
 }
@@ -2461,6 +2490,10 @@ body{
 
 .opacity-10{
   opacity: 0.1;
+}
+
+.opacity-20{
+  opacity: 0.2;
 }
 
 .opacity-50{
@@ -4297,6 +4330,11 @@ body{
 
   .sm\:text-left{
     text-align: left;
+  }
+
+  .sm\:text-3xl{
+    font-size: 1.875rem;
+    line-height: 2.25rem;
   }
 
   .sm\:text-4xl{
